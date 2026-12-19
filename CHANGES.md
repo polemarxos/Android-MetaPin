@@ -1,5 +1,8 @@
 # Changes
 
+## 1.0.1
+- Maintenance release (also lets you try the in-app update from 1.0.0)
+
 ## 1.0.0
 - Read and edit the metadata of photos and videos, with the focus on location
 - Location on a map (street, satellite, terrain): move the map under the pin, long-press, or search a place
