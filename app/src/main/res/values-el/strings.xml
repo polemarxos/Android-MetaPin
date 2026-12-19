@@ -145,6 +145,7 @@
     <string name="saved_as_copies">Τα νέα στοιχεία αποθηκεύτηκαν σε αντίγραφα δίπλα στα πρωτότυπα.</string>
     <string name="err_format">Τα αρχεία %1$s δεν αλλάζουν</string>
     <string name="err_no_text">Τα βίντεο δεν έχουν πεδία δημιουργού ή πνευματικών δικαιωμάτων</string>
+    <string name="err_permission">Δεν υπάρχει άδεια για αλλαγή αυτού του αρχείου</string>
     <string name="err_unknown">Άγνωστο σφάλμα</string>
     <string name="write_denied">Δεν δόθηκε άδεια για αλλαγή των αρχείων</string>
     <string name="location_copied">Η τοποθεσία αντιγράφηκε</string>

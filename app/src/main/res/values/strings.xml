@@ -155,6 +155,7 @@
     <string name="saved_as_copies">The new data was saved in copies next to the originals.</string>
     <string name="err_format">%1$s files can\'t be changed</string>
     <string name="err_no_text">Videos have no author or copyright fields</string>
+    <string name="err_permission">No permission to change this file</string>
     <string name="err_unknown">Unknown error</string>
     <string name="write_denied">Permission to change the files was not given</string>
     <string name="location_copied">Location copied</string>

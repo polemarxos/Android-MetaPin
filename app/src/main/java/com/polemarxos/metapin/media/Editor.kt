@@ -16,6 +16,7 @@ import com.polemarxos.metapin.core.MetaWriter
 import com.polemarxos.metapin.core.NotWritableException
 import com.polemarxos.metapin.core.io.Data
 import com.polemarxos.metapin.core.io.FileData
+import com.polemarxos.metapin.core.io.copyAll
 import com.polemarxos.metapin.data.GeoIndex
 import com.polemarxos.metapin.data.History
 import com.polemarxos.metapin.data.HistoryEntry
@@ -109,10 +110,15 @@ object Editor {
                 MediaRepo.openRead(c, item).use { src -> FileData(backup).use { dst -> dst.copyFrom(src, 0, 0, src.size); dst.truncate(src.size) } }
             }
             val changed = try {
-                MediaRepo.openWrite(c, target).use { d ->
-                    if (!d.seekable()) throw IOException("This file can't be changed in place")
-
-                    MetaWriter.apply(d, format, edit, tempFactory(c), ZoneId.systemDefault())
+                try {
+                    writeFile(c, target, format, edit)
+                } catch (e: SecurityException) {
+                    if (copied) throw e
+                    // Android won't let MetaPin change this file: keep the original and save the result as a copy.
+                    backup?.delete(); backup = null
+                    target = createCopy(c, item, format)
+                    copied = true
+                    writeFile(c, target, format, edit)
                 }
             } catch (e: Exception) {
                 backup?.delete()
@@ -143,9 +149,36 @@ object Editor {
         } catch (e: BadFileException) {
             EditResult(item, EditResult.Status.FAILED, e.message)
         } catch (e: SecurityException) {
-            EditResult(item, EditResult.Status.FAILED, "No permission to change this file")
+            EditResult(item, EditResult.Status.FAILED, c.getString(com.polemarxos.metapin.R.string.err_permission))
         } catch (e: Exception) {
             EditResult(item, EditResult.Status.FAILED, e.message ?: e.javaClass.simpleName)
+        }
+    }
+
+    /**
+     * Changes the file in place when Android allows writing through the original URI. Otherwise the file is
+     * read (with its real location) into a private copy, edited there, and the result is written over the original.
+     */
+    private fun writeFile(c: Context, target: MediaItem, format: Format, edit: MetaEdit): Boolean {
+        val direct = try { MediaRepo.openWrite(c, target) } catch (e: SecurityException) { null } catch (e: UnsupportedOperationException) { null }
+            catch (e: IllegalArgumentException) { null }
+        if (direct != null && direct.seekable()) {
+            return direct.use { d -> MetaWriter.apply(d, format, edit, tempFactory(c), ZoneId.systemDefault()) }
+        }
+        direct?.close()
+        val dir = File(c.cacheDir, "edit").apply { mkdirs() }
+        val work = File.createTempFile("work", ".tmp", dir)
+        try {
+            MediaRepo.openRead(c, target).use { src -> FileData(work).use { dst -> dst.copyFrom(src, 0, 0, src.size); dst.truncate(src.size) } }
+            val changed = FileData(work).use { d -> MetaWriter.apply(d, format, edit, tempFactory(c), ZoneId.systemDefault()) }
+            if (!changed) return false
+            val out = try { MediaRepo.openWritePlain(c, target) } catch (e: SecurityException) {
+                throw SecurityException(c.getString(com.polemarxos.metapin.R.string.err_permission))
+            }
+            out.use { d -> FileData(work, false).use { w -> copyAll(w, d) } }
+            return true
+        } finally {
+            work.delete()
         }
     }
 
@@ -206,7 +239,8 @@ object Editor {
     suspend fun undo(c: Context, e: HistoryEntry): Boolean = withContext(Dispatchers.IO) {
         val backup = History.backupFile(e) ?: return@withContext false
         val item = MediaRepo.describe(c, Uri.parse(e.uri)) ?: return@withContext false
-        MediaRepo.openWrite(c, item).use { d -> FileData(backup, false).use { src -> d.copyFrom(src, 0, 0, src.size); d.truncate(src.size) } }
+        val out = try { MediaRepo.openWrite(c, item) } catch (e: Exception) { MediaRepo.openWritePlain(c, item) }
+        out.use { d -> FileData(backup, false).use { src -> d.copyFrom(src, 0, 0, src.size); d.truncate(src.size) } }
         rescan(c, item)
         MediaRepo.invalidate(item)
         runCatching { MediaRepo.openRead(c, item).use { d -> MetaReader.summary(d, item.name).gps } }.getOrNull()

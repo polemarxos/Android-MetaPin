@@ -205,8 +205,15 @@ object MediaRepo {
         override fun close() { inner.close(); f.delete() }
     }
 
+    /** Write access through the "original" URI (reads give the real location). Some Android versions refuse this for files of other apps. */
     fun openWrite(c: Context, item: MediaItem): FdData {
         val pfd = c.contentResolver.openFileDescriptor(readUri(c, item), "rw") ?: throw java.io.IOException("Can't open ${item.name}")
+        return FdData(pfd)
+    }
+
+    /** Write access through the plain URI. Reads from it may have the location blanked, so only write to it. */
+    fun openWritePlain(c: Context, item: MediaItem): FdData {
+        val pfd = c.contentResolver.openFileDescriptor(item.uri, "rw") ?: throw java.io.IOException("Can't open ${item.name}")
         return FdData(pfd)
     }
 
