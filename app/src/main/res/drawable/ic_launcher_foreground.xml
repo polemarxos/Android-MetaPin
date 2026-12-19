@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icon "C · Photo stack": two photos and a pin. Drawn in a 512 grid, scaled into the 108 dp adaptive-icon safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:scaleX="0.13" android:scaleY="0.13" android:translateX="20.85" android:translateY="23.45">
+        <group android:rotation="-9" android:pivotX="260" android:pivotY="225">
+            <path android:fillColor="#FFC7D2FE" android:pathData="M158,100h204a48,48 0,0 1,48 48v154a48,48 0,0 1,-48 48h-204a48,48 0,0 1,-48 -48v-154a48,48 0,0 1,48 -48z" />
+        </group>
+        <path android:fillColor="#33000000" android:pathData="M118,160h204a48,48 0,0 1,48 48v154a48,48 0,0 1,-48 48h-204a48,48 0,0 1,-48 -48v-154a48,48 0,0 1,48 -48z" />
+        <path android:pathData="M118,150h204a48,48 0,0 1,48 48v154a48,48 0,0 1,-48 48h-204a48,48 0,0 1,-48 -48v-154a48,48 0,0 1,48 -48z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="70" android:startY="150" android:endX="370" android:endY="400"
+                    android:startColor="#FF38BDF8" android:endColor="#FF4F46E5" />
+            </aapt:attr>
+        </path>
+        <group>
+            <clip-path android:pathData="M118,150h204a48,48 0,0 1,48 48v154a48,48 0,0 1,-48 48h-204a48,48 0,0 1,-48 -48v-154a48,48 0,0 1,48 -48z" />
+            <path android:fillColor="#F2FFFFFF" android:pathData="M140,222m-26,0a26,26 0,1 1,52 0a26,26 0,1 1,-52 0" />
+            <path android:fillColor="#E6FFFFFF" android:pathData="M60,410l110,-130 70,80 50,-50 100,100z" />
+        </group>
+        <group android:scaleX="0.5" android:scaleY="0.5" android:pivotX="256" android:pivotY="256" android:translateX="116" android:translateY="-86">
+            <path android:strokeColor="#FFFFFFFF" android:strokeWidth="26" android:strokeLineJoin="round" android:pathData="M256,56C170,56 104,122 104,206C104,300 214,404 244,452C250,462 262,462 268,452C298,404 408,300 408,206C408,122 342,56 256,56Z">
+                <aapt:attr name="android:fillColor">
+                    <gradient android:type="linear" android:startX="256" android:startY="56" android:endX="256" android:endY="460"
+                        android:startColor="#FFFDBA74" android:endColor="#FFF97316" />
+                </aapt:attr>
+            </path>
+            <path android:fillColor="#FFFFFFFF" android:pathData="M256,206m-58,0a58,58 0,1 1,116 0a58,58 0,1 1,-116 0" />
+        </group>
+    </group>
+</vector>

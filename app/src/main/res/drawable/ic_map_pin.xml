@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Marker for osmdroid: orange pin with a white ring, tip at the bottom centre. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="30dp" android:height="40dp" android:viewportWidth="340" android:viewportHeight="450">
+    <group android:translateX="-86" android:translateY="-30">
+        <path android:fillColor="#FFF97316" android:strokeColor="#FFFFFFFF" android:strokeWidth="24" android:pathData="M256,56C170,56 104,122 104,206C104,300 214,404 244,452C250,462 262,462 268,452C298,404 408,300 408,206C408,122 342,56 256,56Z" />
+        <path android:fillColor="#FFFFFFFF" android:pathData="M256,206m-52,0a52,52 0,1 1,104 0a52,52 0,1 1,-104 0" />
+    </group>
+</vector>

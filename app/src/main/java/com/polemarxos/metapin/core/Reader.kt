@@ -51,7 +51,8 @@ object MetaReader {
         }
     }.getOrNull()
 
-    fun summary(d: Data, name: String? = null, zone: ZoneId = ZoneId.systemDefault()): Summary {
+    /** [light] skips the slower full parse (picture size), for indexing many files. */
+    fun summary(d: Data, name: String? = null, zone: ZoneId = ZoneId.systemDefault(), light: Boolean = false): Summary {
         val f = Detect.format(d, name)
         return when {
             f == Format.MP4 || f == Format.MOV || f == Format.GP3 -> {
@@ -70,7 +71,7 @@ object MetaReader {
                 val ex = exifOf(d, f)
                 val s = if (ex != null) fromTiff(f, MemData(ex), null) else Summary(f)
                 val withXmp = if (s.gps == null) xmpOf(d, f)?.let { xmpGps(it) }?.let { s.copy(gps = it) } ?: s else s
-                fillFromExtractor(withXmp, d)
+                if (light) withXmp else fillFromExtractor(withXmp, d)
             }
             else -> fromExtractor(f, d)
         }

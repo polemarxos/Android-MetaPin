@@ -1,3 +1,292 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">MetaPin</string>
+    <string name="app_name" translatable="false">MetaPin</string>
+    <string name="share_edit">Edit in MetaPin</string>
+    <string name="share_place">Copy place to MetaPin</string>
+    <string name="open_with" translatable="false">MetaPin</string>
+    <string name="gpx_open">Geotag photos</string>
+
+    <!-- Tabs -->
+    <string name="tab_gallery">Gallery</string>
+    <string name="tab_map">Map</string>
+    <string name="tab_history">History</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- Common -->
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="ok">OK</string>
+    <string name="save">Save</string>
+    <string name="close">Close</string>
+    <string name="more">More</string>
+    <string name="edit">Edit</string>
+    <string name="copy">Copy</string>
+    <string name="paste">Paste</string>
+    <string name="remove">Remove</string>
+    <string name="remove_all">Remove all</string>
+    <string name="delete">Delete</string>
+    <string name="clear">Clear</string>
+    <string name="share">Share</string>
+    <string name="allow">Allow</string>
+    <string name="auto">Auto</string>
+    <string name="keep">keep</string>
+    <string name="forever">Forever</string>
+    <string name="done">Done</string>
+    <string name="done_with_problems">Done, with problems</string>
+    <string name="saved">Saved</string>
+    <string name="saving">Saving…</string>
+    <string name="export">Export</string>
+    <string name="export_txt">Export as text</string>
+    <string name="export_json">Export as JSON</string>
+    <string name="minutes_n">%1$d min</string>
+    <string name="version_x">Version %1$s</string>
+
+    <!-- Gallery -->
+    <string name="open_files">Open files</string>
+    <string name="opened_files">Opened files</string>
+    <string name="clear_selection">Clear selection</string>
+    <string name="select_all">Select all</string>
+    <string name="filter_all">All</string>
+    <string name="filter_photos">Photos</string>
+    <string name="filter_videos">Videos</string>
+    <string name="filter_location">Location</string>
+    <string name="filter_any_location">Any</string>
+    <string name="filter_with_location">With location</string>
+    <string name="filter_without_location">Without location</string>
+    <string name="filter_albums">Albums</string>
+    <string name="filter_all_albums">All albums</string>
+    <string name="need_media_title">Your photos and videos</string>
+    <string name="need_media_text">MetaPin shows your gallery so you can read and change where and when each photo or video was taken. Nothing leaves your phone.</string>
+    <string name="allow_access">Allow access</string>
+    <string name="need_location_access">Allow access to photo locations, or MetaPin can\'t read or safely change them.</string>
+    <string name="partial_access">MetaPin can see only the photos you picked.</string>
+    <string name="select_more">Select more</string>
+    <string name="reading_locations">Reading locations… %1$d of %2$d</string>
+    <string name="nothing_here">Nothing here</string>
+    <string name="nothing_here_text">No photos or videos match these filters.</string>
+    <string name="pick_source_title">Copy the location of…</string>
+    <string name="act_location">Location</string>
+    <string name="act_paste">Paste</string>
+    <string name="act_date">Date</string>
+    <string name="act_info">Info</string>
+    <string name="act_from_photo">Copy location from a photo</string>
+    <string name="act_gpx">Geotag from GPX track</string>
+    <string name="act_share_clean">Share without location</string>
+    <string name="act_remove_location">Remove location</string>
+    <string name="act_strip">Remove all metadata</string>
+
+    <!-- Details -->
+    <string name="location">Location</string>
+    <string name="no_location">No location saved in this file.</string>
+    <string name="edit_on_map">Edit on map</string>
+    <string name="add_on_map">Add on map</string>
+    <string name="from_photo">From a photo</string>
+    <string name="open_in_maps">Open in maps</string>
+    <string name="altitude">Altitude</string>
+    <string name="direction">Direction</string>
+    <string name="date_taken">Date taken</string>
+    <string name="no_date">No date saved in this file.</string>
+    <string name="time_zone_x">Time zone: %1$s</string>
+    <string name="info">Info</string>
+    <string name="no_info">No author, copyright or description.</string>
+    <string name="f_author">Author</string>
+    <string name="f_copyright">Copyright</string>
+    <string name="f_description">Description</string>
+    <string name="f_make">Camera make</string>
+    <string name="f_model">Camera model</string>
+    <string name="camera">Camera</string>
+    <string name="lens">Lens</string>
+    <string name="aperture">Aperture</string>
+    <string name="exposure">Exposure</string>
+    <string name="focal_length">Focal length</string>
+    <string name="software">Software</string>
+    <string name="all_tags">All tags</string>
+    <string name="cant_read">Can\'t read this file: %1$s</string>
+    <string name="read_only_format">%1$s files can be read but not changed.</string>
+
+    <!-- Map picker -->
+    <string name="search_place">Search a place, or paste coordinates or a link</string>
+    <string name="coordinates">Coordinates</string>
+    <string name="altitude_m">Altitude (m)</string>
+    <string name="map_style">Map style</string>
+    <string name="style_street">Map</string>
+    <string name="style_satellite">Satellite</string>
+    <string name="style_topo">Terrain</string>
+    <string name="my_location">My location</string>
+    <string name="save_location">Save location</string>
+    <string name="no_results">No places found</string>
+    <string name="search_failed">Search needs an internet connection</string>
+    <string name="no_altitude">Couldn\'t get the altitude (internet needed)</string>
+    <string name="no_fix">Couldn\'t find your location</string>
+    <string name="not_a_place">That isn\'t a place MetaPin understands</string>
+    <string name="link_failed">Couldn\'t open that map link</string>
+    <string name="clipboard_empty">The clipboard is empty</string>
+    <string name="location_denied">Location permission was not given</string>
+
+    <!-- Photo map -->
+    <string name="n_here">%1$d here</string>
+
+    <!-- Dialogs -->
+    <string name="remove_location_title">Remove location?</string>
+    <string name="strip_title">Remove all metadata?</string>
+    <string name="share_clean_title">Share a clean copy</string>
+    <string name="share_clean_text">Your files stay as they are. The copy you share leaves out:</string>
+    <string name="share_no_location">The location only</string>
+    <string name="share_nothing">All metadata (location, dates, camera, author…)</string>
+    <string name="share_failed">Couldn\'t prepare the files for sharing</string>
+    <string name="save_how">How to save?</string>
+    <string name="save_overwrite">Change the original</string>
+    <string name="save_copy">Save as a copy</string>
+    <string name="remember_choice">Don\'t ask again</string>
+    <string name="copy_from_title">Copy this location?</string>
+    <string name="copy_from_text">From %1$s:\n%2$s</string>
+    <string name="source_no_location">That photo has no location</string>
+    <string name="date_set">Set</string>
+    <string name="date_shift">Shift</string>
+    <string name="shift_hint">Move every date by the same amount, e.g. when the camera clock was wrong.</string>
+    <string name="shift_later">Later</string>
+    <string name="shift_earlier">Earlier</string>
+    <string name="u_days">Days</string>
+    <string name="u_hours">Hours</string>
+    <string name="u_minutes">Min</string>
+    <string name="u_seconds">Sec</string>
+    <string name="keep_zone">Keep the file\'s time zone</string>
+    <string name="text_batch_hint">Only the fields you change are written. Leave a field empty after typing in it to clear it.</string>
+    <string name="saved_as_copies">The new data was saved in copies next to the originals.</string>
+    <string name="err_format">%1$s files can\'t be changed</string>
+    <string name="err_no_text">Videos have no author or copyright fields</string>
+    <string name="err_unknown">Unknown error</string>
+    <string name="write_denied">Permission to change the files was not given</string>
+    <string name="location_copied">Location copied</string>
+    <string name="nothing_to_paste">Nothing to paste: copy a location first</string>
+    <string name="place_received">Place copied: %1$s. Select photos and tap Paste.</string>
+    <string name="cant_open">Can\'t open these files</string>
+
+    <!-- GPX -->
+    <string name="gpx_title">Geotag from GPX</string>
+    <string name="gpx_intro">Load a GPX track from a GPS watch or app. MetaPin finds where you were when each photo was taken.</string>
+    <string name="gpx_choose">Choose GPX file</string>
+    <string name="gpx_track">Track</string>
+    <string name="gpx_found">%1$d of %2$d photos matched</string>
+    <string name="gpx_no_photos">No photos were taken while this track was recorded.</string>
+    <string name="gpx_no_time">No date in this file</string>
+    <string name="gpx_outside">Not during the track</string>
+    <string name="gpx_bad">That isn\'t a GPX track with times</string>
+    <string name="camera_zone">Camera time zone: %1$s</string>
+    <string name="camera_zone_hint">Used for photos that don\'t say their time zone.</string>
+    <string name="clock_offset">Camera clock was off by</string>
+
+    <!-- History -->
+    <string name="history_empty">No changes yet</string>
+    <string name="history_empty_text">Every change is listed here. With backups on, you can undo it.</string>
+    <string name="clear_history">Clear history</string>
+    <string name="clear_history_text">Removes the list and all backups. Your files stay as they are now.</string>
+    <string name="backups_used">Backups use %1$s</string>
+    <string name="h_location">Location set</string>
+    <string name="h_location_removed">Location removed</string>
+    <string name="h_date">Date changed</string>
+    <string name="h_info">Info changed</string>
+    <string name="h_strip">All metadata removed</string>
+    <string name="h_edit">Changed</string>
+    <string name="as_copy">saved as a copy</string>
+    <string name="undone">undone</string>
+    <string name="undo">Undo</string>
+    <string name="undo_title">Undo this change?</string>
+    <string name="undo_text">%1$s goes back to how it was before.</string>
+    <string name="undo_done">Undone</string>
+    <string name="undo_failed">Couldn\'t undo: the file or its backup is gone</string>
+
+    <!-- Tags -->
+    <string name="search_tags">Search tags</string>
+    <string name="tags_count">%1$d tags in %2$d groups</string>
+    <string name="no_tags">No metadata found</string>
+
+    <!-- Settings -->
+    <string name="s_saving">Saving</string>
+    <string name="s_save_mode">When saving</string>
+    <string name="save_ask">Ask every time</string>
+    <string name="s_backups">Backups</string>
+    <string name="s_backups_on">Keep a backup before each change</string>
+    <string name="s_backups_on_text">Lets you undo from History.</string>
+    <string name="s_backup_max">Largest file to back up</string>
+    <string name="s_backup_keep">Keep backups for</string>
+    <string name="s_backup_used">Backups use %1$s</string>
+    <string name="s_backup_delete">Delete all backups</string>
+    <string name="s_backup_delete_text">Changes made so far can no longer be undone.</string>
+    <string name="s_access">Access</string>
+    <string name="s_access_media">Photos and videos</string>
+    <string name="s_partial">Only some photos are allowed</string>
+    <string name="s_access_location">Photo locations</string>
+    <string name="s_access_location_text">Needed to read and change locations.</string>
+    <string name="s_manage_media">Media management</string>
+    <string name="s_manage_media_text">Change files without Android asking each time.</string>
+    <string name="s_map">Map and GPX</string>
+    <string name="s_gpx_gap">Largest gap in a track</string>
+    <string name="s_look">Look</string>
+    <string name="s_language">Language</string>
+    <string name="lang_system">System</string>
+    <string name="lang_en" translatable="false">English</string>
+    <string name="lang_el" translatable="false">Ελληνικά</string>
+    <string name="s_theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="s_dynamic">Material You colours</string>
+    <string name="s_dynamic_text">Colours from your wallpaper.</string>
+    <string name="s_updates">Updates</string>
+    <string name="s_auto_update">Look for updates</string>
+    <string name="s_auto_update_text">Once a day, from GitHub.</string>
+    <string name="s_about">About</string>
+    <string name="about_text">MetaPin reads and changes metadata on your phone only. Maps © OpenStreetMap contributors, OpenTopoMap and Esri. Place search by Nominatim, altitude by Open-Meteo. Metadata reading by metadata-extractor.</string>
+
+    <!-- Updates -->
+    <string name="check_updates">Check for updates</string>
+    <string name="up_to_date">You have the latest version.</string>
+    <string name="update_available">Version %1$s is available</string>
+    <string name="update_text">A new version is ready.</string>
+    <string name="update">Update</string>
+    <string name="later">Later</string>
+    <string name="downloading">Downloading…</string>
+    <string name="update_failed">Update failed: %1$s</string>
+
+    <plurals name="files_n">
+        <item quantity="one">%1$d file</item>
+        <item quantity="other">%1$d files</item>
+    </plurals>
+    <plurals name="saved_n">
+        <item quantity="one">%1$d file saved</item>
+        <item quantity="other">%1$d files saved</item>
+    </plurals>
+    <plurals name="same_n">
+        <item quantity="one">%1$d file already had these values</item>
+        <item quantity="other">%1$d files already had these values</item>
+    </plurals>
+    <plurals name="remove_location_text">
+        <item quantity="one">The location is removed from this file, including any copy in XMP.</item>
+        <item quantity="other">The location is removed from %1$d files, including any copy in XMP.</item>
+    </plurals>
+    <plurals name="strip_text">
+        <item quantity="one">Location, dates, camera details and author are removed from this file (a video keeps its recording time). The picture itself and its rotation stay the same.</item>
+        <item quantity="other">Location, dates, camera details and author are removed from %1$d files (videos keep their recording time). The pictures themselves and their rotation stay the same.</item>
+    </plurals>
+    <plurals name="selected_n">
+        <item quantity="one">%1$d selected</item>
+        <item quantity="other">%1$d selected</item>
+    </plurals>
+    <plurals name="save_location_n">
+        <item quantity="one">Save for %1$d file</item>
+        <item quantity="other">Save for %1$d files</item>
+    </plurals>
+    <plurals name="photo_map_count">
+        <item quantity="one">%1$d photo or video with a location</item>
+        <item quantity="other">%1$d photos and videos with a location</item>
+    </plurals>
+    <plurals name="gpx_points">
+        <item quantity="one">%1$d point</item>
+        <item quantity="other">%1$d points</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
 </resources>
