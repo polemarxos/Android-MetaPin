@@ -60,10 +60,10 @@ class LayoutCheck {
         for ((name, id) in listOf("icon" to R.drawable.ic_launcher_foreground, "icon-mono" to R.drawable.ic_launcher_monochrome)) {
             val bmp = android.graphics.Bitmap.createBitmap(px, px, android.graphics.Bitmap.Config.ARGB_8888)
             val cv = android.graphics.Canvas(bmp)
-            val path = android.graphics.Path().apply { addCircle(px / 2f, px / 2f, px * 0.36f / 0.5f / 2f * 0.66f / 0.36f * 0.5f, android.graphics.Path.Direction.CW) }
+            val path = android.graphics.Path().apply { addCircle(px / 2f, px / 2f, px * 72f / 108f / 2f, android.graphics.Path.Direction.CW) }
             cv.clipPath(path)
-            if (name == "icon") c.getDrawable(R.drawable.ic_launcher_background)!!.apply { setBounds(0, 0, px, px); draw(cv) }
-            else cv.drawColor(0xFFE8EAF6.toInt())
+            c.getDrawable(R.drawable.ic_launcher_background)!!.apply { setBounds(0, 0, px, px); draw(cv) }
+            if (name != "icon") cv.drawColor(0xFFE8EAF6.toInt())
             c.getDrawable(id)!!.apply { setBounds(0, 0, px, px); if (name != "icon") setTint(0xFF3730A3.toInt()); draw(cv) }
             if (System.getProperty("screenshots") == "true") java.io.File(System.getProperty("outDir") ?: ".", "app/build/layout/$name.png").outputStream().use {
                 bmp.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it)
